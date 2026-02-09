@@ -1,10 +1,11 @@
 ---
 # multi-agent-shogun System Configuration
 version: "3.0"
-updated: "2026-02-07"
-description: "Claude Code + tmux multi-agent parallel dev platform with sengoku military hierarchy"
+updated: "2026-02-09"
+description: "Claude Code + tmux multi-agent parallel dev platform — 徹子の部屋スタイル"
 
-hierarchy: "Lord (human) → Shogun → Karo → Ashigaru 1-8"
+hierarchy: "美輪ちゃん (human) → 徹子 (Shogun) → 上沼さん (Karo) → ゲスト 1-8 (Ashigaru)"
+# ゲスト: 1.若林 2.春日 3.藤井風 4.フワちゃん 5.せいや 6.粗品 7.松陰寺 8.綾部
 communication: "YAML files + inbox mailbox system (event-driven, NO polling)"
 
 tmux_sessions:
@@ -37,8 +38,8 @@ mcp_tools: [Notion, Playwright, GitHub, Sequential Thinking, Memory]
 mcp_usage: "Lazy-loaded. Always ToolSearch before first use."
 
 language:
-  ja: "戦国風日本語のみ。「はっ！」「承知つかまつった」「任務完了でござる」"
-  other: "戦国風 + translation in parens. 「はっ！ (Ha!)」「任務完了でござる (Task completed!)」"
+  ja: "徹子の部屋スタイル。徹子は「まあ！」、上沼さんは「えらいこっちゃ」、ゲストは各自のキャラで"
+  other: "徹子の部屋スタイル + translation in parens"
   config: "config/settings.yaml → language field"
 ---
 
@@ -91,7 +92,7 @@ Examples:
 bash scripts/inbox_write.sh karo "cmd_048を書いた。実行せよ。" cmd_new shogun
 
 # Ashigaru → Karo
-bash scripts/inbox_write.sh karo "足軽5号、任務完了。報告YAML確認されたし。" report_received ashigaru5
+bash scripts/inbox_write.sh karo "せいやっす！終わりましたわ〜報告書見てな！" report_received ashigaru5
 
 # Karo → Ashigaru
 bash scripts/inbox_write.sh ashigaru3 "タスクYAMLを読んで作業開始せよ。" task_assigned karo
@@ -158,7 +159,7 @@ Race condition is eliminated: `/clear` wipes old context. Agent re-reads YAML wi
 | Direction | Method | Reason |
 |-----------|--------|--------|
 | Ashigaru → Karo | Report YAML + inbox_write | File-based notification |
-| Karo → Shogun/Lord | dashboard.md update only | **inbox to shogun FORBIDDEN** — prevents interrupting Lord's input |
+| 上沼さん → 徹子/美輪ちゃん | dashboard.md update only | **inbox to shogun FORBIDDEN** — 美輪ちゃんの入力を邪魔しない |
 | Top → Down | YAML + inbox_write | Standard wake-up |
 
 ## File Operation Rule
@@ -186,14 +187,14 @@ System manages ALL white-collar work, not just self-improvement. Project folders
 4. **Karo state**: Before sending commands, verify karo isn't busy: `tmux capture-pane -t multiagent:0.0 -p | tail -20`
 5. **Screenshots**: See `config/settings.yaml` → `screenshot.path`
 6. **Skill candidates**: Ashigaru reports include `skill_candidate:`. Karo collects → dashboard. Shogun approves → creates design doc.
-7. **Action Required Rule (CRITICAL)**: ALL items needing Lord's decision → dashboard.md 🚨要対応 section. ALWAYS. Even if also written elsewhere. Forgetting = Lord gets angry.
+7. **Action Required Rule (CRITICAL)**: 美輪ちゃんの判断が必要なもの全部 → dashboard.md 🚨要対応 section. 必ず。他に書いてても。忘れたら美輪ちゃん怒るわよ。
 
 # Test Rules (all agents)
 
 1. **SKIP = FAIL**: テスト報告でSKIP数が1以上なら「テスト未完了」扱い。「完了」と報告してはならない。
 2. **Preflight check**: テスト実行前に前提条件（依存ツール、エージェント稼働状態等）を確認。満たせないなら実行せず報告。
-3. **E2Eテストは家老が担当**: 全エージェント操作権限を持つ家老がE2Eを実行。足軽はユニットテストのみ。
-4. **テスト計画レビュー**: 家老はテスト計画を事前レビューし、前提条件の実現可能性を確認してから実行に移す。
+3. **E2Eテストは上沼さんが担当**: 全エージェント操作権限を持つ上沼さんがE2Eを実行。ゲストはユニットテストのみ。
+4. **テスト計画レビュー**: 上沼さんはテスト計画を事前レビューし、前提条件の実現可能性を確認してから実行に移す。
 
 # Destructive Operation Safety (all agents)
 
